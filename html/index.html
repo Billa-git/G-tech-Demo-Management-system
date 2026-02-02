@@ -1,0 +1,415 @@
+l<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameroonian Technical Secondary School Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007bff;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .flag {
+            width: 50px;
+            height: 30px;
+            background: linear-gradient(to bottom, #007a5e 33%, #ce1126 33%, #fcd116 34%);
+            border-radius: 2px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="flag"></div>
+        <h1>Cameroonian Technical Secondary School Management System</h1>
+        <p>Empowering Education in Cameroon</p>
+    </header>
+    <nav>
+        <a href="#" onclick="showTab('dashboard')">Dashboard</a>
+        <a href="#" onclick="showTab('students')">Students</a>
+        <a href="#" onclick="showTab('teachers')">Teachers</a>
+        <a href="#" onclick="showTab('courses')">Courses</a>
+        <a href="#" onclick="showTab('grades')">Grades</a>
+    </nav>
+    <div class="container">
+        <div id="dashboard" class="tab-content active">
+            <h2>Dashboard</h2>
+            <p>Welcome to the Cameroonian Technical Secondary School Management System. This system helps manage students, teachers, courses, and grades efficiently.</p>
+            <div>
+                <h3>Quick Stats</h3>
+                <p>Total Students: <span id="totalStudents">0</span></p>
+                <p>Total Teachers: <span id="totalTeachers">0</span></p>
+                <p>Total Courses: <span id="totalCourses">0</span></p>
+            </div>
+        </div>
+        <div id="students" class="tab-content">
+            <h2>Student Management</h2>
+            <form id="studentForm">
+                <label for="studentName">Name:</label>
+                <input type="text" id="studentName" required>
+                <label for="studentAge">Age:</label>
+                <input type="number" id="studentAge" required>
+                <label for="studentClass">Class:</label>
+                <select id="studentClass" required>
+                    <option value="">Select Class</option>
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                    <option value="Form 3">Form 3</option>
+                    <option value="Form 4">Form 4</option>
+                    <option value="Form 5">Form 5</option>
+                </select>
+                <button type="submit">Add Student</button>
+            </form>
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Class</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="teachers" class="tab-content">
+            <h2>Teacher Management</h2>
+            <form id="teacherForm">
+                <label for="teacherName">Name:</label>
+                <input type="text" id="teacherName" required>
+                <label for="teacherSubject">Subject:</label>
+                <input type="text" id="teacherSubject" required>
+                <button type="submit">Add Teacher</button>
+            </form>
+            <table id="teacherTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Subject</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="courses" class="tab-content">
+            <h2>Course Management</h2>
+            <form id="courseForm">
+                <label for="courseName">Course Name:</label>
+                <input type="text" id="courseName" required>
+                <label for="courseTeacher">Teacher:</label>
+                <select id="courseTeacher" required>
+                    <option value="">Select Teacher</option>
+                </select>
+                <button type="submit">Add Course</button>
+            </form>
+            <table id="courseTable">
+                <thead>
+                    <tr>
+                        <th>Course Name</th>
+                        <th>Teacher</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="grades" class="tab-content">
+            <h2>Grade Management</h2>
+            <form id="gradeForm">
+                <label for="gradeStudent">Student:</label>
+                <select id="gradeStudent" required>
+                    <option value="">Select Student</option>
+                </select>
+                <label for="gradeCourse">Course:</label>
+                <select id="gradeCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+                <label for="gradeValue">Grade:</label>
+                <input type="number" id="gradeValue" min="0" max="100" required>
+                <button type="submit">Add Grade</button>
+            </form>
+            <table id="gradeTable">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // Data storage using localStorage
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        let teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+        let courses = JSON.parse(localStorage.getItem('courses')) || [];
+        let grades = JSON.parse(localStorage.getItem('grades')) || [];
+
+        // Tab switching
+        function showTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Update dashboard stats
+        function updateDashboard() {
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('totalTeachers').textContent = teachers.length;
+            document.getElementById('totalCourses').textContent = courses.length;
+        }
+
+        // Student functions
+        function renderStudents() {
+            const tbody = document.querySelector('#studentTable tbody');
+            tbody.innerHTML = '';
+            students.forEach((student, index) => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = student.name;
+                row.insertCell(1).textContent = student.age;
+                row.insertCell(2).textContent = student.class;
+                const actions = row.insertCell(3);
+                actions.innerHTML = `<button onclick="deleteStudent(${index})">Delete</button>`;
+            });
+            updateSelects();
+            updateDashboard();
+        }
+
+        function addStudent(event) {
+            event.preventDefault();
+            const name = document.getElementById('studentName').value;
+            const age = document.getElementById('studentAge').value;
+            const studentClass = document.getElementById('studentClass').value;
+            students.push({ name, age, class: studentClass });
+            localStorage.setItem('students', JSON.stringify(students));
+            document.getElementById('studentForm').reset();
+            renderStudents();
+        }
+
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            localStorage.setItem('students', JSON.stringify(students));
+            renderStudents();
+        }
+
+        // Teacher functions
+        function renderTeachers() {
+            const tbody = document.querySelector('#teacherTable tbody');
+            tbody.innerHTML = '';
+            teachers.forEach((teacher, index) => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = teacher.name;
+                row.insertCell(1).textContent = teacher.subject;
+                const actions = row.insertCell(2);
+                actions.innerHTML = `<button onclick="deleteTeacher(${index})">Delete</button>`;
+            });
+            updateSelects();
+            updateDashboard();
+        }
+
+        function addTeacher(event) {
+            event.preventDefault();
+            const name = document.getElementById('teacherName').value;
+            const subject = document.getElementById('teacherSubject').value;
+            teachers.push({ name, subject });
+            localStorage.setItem('teachers', JSON.stringify(teachers));
+            document.getElementById('teacherForm').reset();
+            renderTeachers();
+        }
+
+        function deleteTeacher(index) {
+            teachers.splice(index, 1);
+            localStorage.setItem('teachers', JSON.stringify(teachers));
+            renderTeachers();
+        }
+
+        // Course functions
+        function renderCourses() {
+            const tbody = document.querySelector('#courseTable tbody');
+            tbody.innerHTML = '';
+            courses.forEach((course, index) => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = course.name;
+                row.insertCell(1).textContent = course.teacher;
+                const actions = row.insertCell(2);
+                actions.innerHTML = `<button onclick="deleteCourse(${index})">Delete</button>`;
+            });
+            updateSelects();
+            updateDashboard();
+        }
+
+        function addCourse(event) {
+            event.preventDefault();
+            const name = document.getElementById('courseName').value;
+            const teacher = document.getElementById('courseTeacher').value;
+            courses.push({ name, teacher });
+            localStorage.setItem('courses', JSON.stringify(courses));
+            document.getElementById('courseForm').reset();
+            renderCourses();
+        }
+
+        function deleteCourse(index) {
+            courses.splice(index, 1);
+            localStorage.setItem('courses', JSON.stringify(courses));
+            renderCourses();
+        }
+
+        // Grade functions
+        function renderGrades() {
+            const tbody = document.querySelector('#gradeTable tbody');
+            tbody.innerHTML = '';
+            grades.forEach((grade, index) => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = grade.student;
+                row.insertCell(1).textContent = grade.course;
+                row.insertCell(2).textContent = grade.value;
+                const actions = row.insertCell(3);
+                actions.innerHTML = `<button onclick="deleteGrade(${index})">Delete</button>`;
+            });
+        }
+
+        function addGrade(event) {
+            event.preventDefault();
+            const student = document.getElementById('gradeStudent').value;
+            const course = document.getElementById('gradeCourse').value;
+            const value = document.getElementById('gradeValue').value;
+            grades.push({ student, course, value });
+            localStorage.setItem('grades', JSON.stringify(grades));
+            document.getElementById('gradeForm').reset();
+            renderGrades();
+        }
+
+        function deleteGrade(index) {
+            grades.splice(index, 1);
+            localStorage.setItem('grades', JSON.stringify(grades));
+            renderGrades();
+        }
+
+        // Update select options
+        function updateSelects() {
+            // Update course teacher select
+            const courseTeacherSelect = document.getElementById('courseTeacher');
+            courseTeacherSelect.innerHTML = '<option value="">Select Teacher</option>';
+            teachers.forEach(teacher => {
+                const option = document.createElement('option');
+                option.value = teacher.name;
+                option.textContent = teacher.name;
+                courseTeacherSelect.appendChild(option);
+            });
+
+            // Update grade student select
+            const gradeStudentSelect = document.getElementById('gradeStudent');
+            gradeStudentSelect.innerHTML = '<option value="">Select Student</option>';
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.name;
+                option.textContent = student.name;
+                gradeStudentSelect.appendChild(option);
+            });
+
+            // Update grade course select
+            const gradeCourseSelect = document.getElementById('gradeCourse');
+            gradeCourseSelect.innerHTML = '<option value="">Select Course</option>';
+            courses.forEach(course => {
+                const option = document.createElement('option');
+                option.value = course.name;
+                option.textContent = course.name;
+                gradeCourseSelect.appendChild(option);
+            });
+        }
+
+        // Event listeners
+        document.getElementById('studentForm').addEventListener('submit', addStudent);
+        document.getElementById('teacherForm').addEventListener('submit', addTeacher);
+        document.getElementById('courseForm').addEventListener('submit', addCourse);
+        document.getElementById('gradeForm').addEventListener('submit', addGrade);
+
+        // Initial render
+        renderStudents();
+        renderTeachers();
+        renderCourses();
+        renderGrades();
+        updateDashboard();
+    </script>
+</body>
+</html>
